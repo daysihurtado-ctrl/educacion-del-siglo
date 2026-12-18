@@ -1,0 +1,15 @@
+---
+import { pie } from '../data/contenido';
+---
+<footer class="relative overflow-hidden bg-ink text-paper/80">
+  <div class="mx-auto flex max-w-5xl flex-col items-center px-6 py-16 text-center">
+    <div class="mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-paper shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+      <img src="/img/logo-uma.png" alt="Logo Universidad Modular Abierta" width="58" height="80" class="h-20 w-auto" />
+    </div>
+    <p class="font-display text-xl font-semibold text-paper">{pie.nombre}</p>
+    <p class="mt-1 text-sm">{pie.linea}</p>
+    <div class="my-6 h-px w-16 bg-crimson"></div>
+    <p class="text-xs text-paper/55">{pie.derechos}</p>
+    <a href="#portada" class="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-gold hover:text-paper no-print">Volver a la portada ↑</a>
+  </div>
+</footer>

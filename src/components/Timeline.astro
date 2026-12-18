@@ -1,0 +1,27 @@
+---
+/**
+ * Línea de tiempo horizontal (vertical en móvil). La línea se "dibuja"
+ * con el scroll (data-timeline-line, animado en motion.ts).
+ */
+interface Props { items: { titulo: string; texto: string; sub?: string }[]; etiqueta?: (i: number) => string }
+const { items } = Astro.props;
+const cols = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }[items.length] ?? 'md:grid-cols-4';
+---
+<div class="relative" data-timeline>
+  <div class="absolute left-[1.1rem] top-2 bottom-2 w-px bg-line md:left-0 md:right-0 md:top-[1.1rem] md:bottom-auto md:h-px md:w-auto"></div>
+  <div class="absolute left-[1.1rem] top-2 bottom-2 w-[2px] bg-crimson origin-top md:left-0 md:right-0 md:top-[1.05rem] md:bottom-auto md:h-[2px] md:w-auto md:origin-left" data-timeline-line></div>
+  <ol class:list={["relative grid gap-8 md:gap-6", cols]}>
+    {items.map((it, i) => (
+      <li class="grid grid-cols-[2.25rem_1fr] gap-4 md:block" data-timeline-item>
+        <span class="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-paper font-display text-sm font-semibold text-ink md:mb-5">
+          {i + 1}
+        </span>
+        <div>
+          {it.sub && <p class="kicker mb-1">{it.sub}</p>}
+          <h3 class="text-lg font-medium leading-snug mb-1.5" set:html={it.titulo} />
+          <p class="text-[0.95rem] text-ink-soft" set:html={it.texto} />
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
