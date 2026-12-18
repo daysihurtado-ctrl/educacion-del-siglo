@@ -1,0 +1,19 @@
+---
+/** Recuadro destacado. `quote`: reflexión con comilla grande. `nota`: dato de referencia. */
+interface Props { titulo?: string; variante?: 'quote' | 'nota' }
+const { titulo, variante = 'nota' } = Astro.props;
+---
+{variante === 'quote' ? (
+  <aside class="relative my-4 overflow-hidden bg-ink text-paper px-7 py-9 md:px-14 md:py-14 avoid-break" data-reveal>
+    <span aria-hidden="true" class="pointer-events-none absolute right-6 top-4 h-28 select-none overflow-hidden font-display text-[10rem] leading-[0.85] text-crimson/70">“</span>
+    <p class="kicker !text-gold mb-4">{titulo}</p>
+    <div class="relative font-display text-lg md:text-[1.35rem] leading-relaxed space-y-5 [&_em]:text-gold [&_strong]:text-paper">
+      <slot />
+    </div>
+  </aside>
+) : (
+  <aside class="border-l-[3px] border-crimson bg-paper-2/70 px-6 py-5 avoid-break" data-reveal>
+    {titulo && <h3 class="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-ink mb-2">{titulo}</h3>}
+    <div class="text-[0.97rem] text-ink-soft"><slot /></div>
+  </aside>
+)}

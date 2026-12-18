@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/instrument-sans";
+
+/* =========================================================
+   TOKENS DE DISEÑO
+   Paleta institucional UMA reinterpretada en clave editorial:
+   papel cálido + tinta azul marino + carmesí + oro del sol del escudo.
+   Tailwind v4 convierte cada --color-* en utilidades (bg-paper, text-ink…).
+   ========================================================= */
+@theme {
+  --color-paper: #f6f3ec;
+  --color-paper-2: #ede7da;
+  --color-paper-3: #e2dac9;
+  --color-ink: #0f2544;
+  --color-ink-2: #1e3a63;
+  --color-ink-soft: #46546b;
+  --color-crimson: #b91c1c;
+  --color-crimson-2: #8f1515;
+  --color-gold: #c8961a;
+  --color-line: #d6cdbb;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Lenis maneja el scroll suave; sin JS el navegador hace el suyo */
+  html:not(.lenis) { scroll-behavior: smooth; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-crimson); color: #fff; }
+  strong { font-weight: 650; color: var(--color-ink); }
+  em { font-style: italic; }
+  :focus-visible { outline: 2px solid var(--color-crimson); outline-offset: 3px; border-radius: 2px; }
+  [id] { scroll-margin-top: 5.5rem; }
+}
+
+@layer components {
+  /* Etiqueta tipo "kicker" de revista */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+  }
+  .rule { height: 1px; background: var(--color-line); }
+
+  /* Textura de papel muy sutil (ruido SVG inline, sin peticiones extra) */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.14 0 0 0 0 0.27 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Tablas editoriales */
+  .tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .tabla th {
+    text-align: left; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--color-ink-soft);
+    padding: 0.75rem 1rem; border-bottom: 2px solid var(--color-ink);
+  }
+  .tabla td { padding: 1rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .tabla tbody tr { transition: background-color .25s; }
+  .tabla tbody tr:hover { background: var(--color-paper-2); }
+}
+
+/* Accesibilidad: quien pide menos movimiento no recibe animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   IMPRESIÓN / PDF: todo el texto visible, sin navegación
+   ========================================================= */
+@media print {
+  @page { margin: 18mm 16mm; }
+  html, body { background: #fff !important; font-size: 10.5pt; }
+  .no-print { display: none !important; }
+  [data-reveal], [data-intro], [data-reveal] * {
+    opacity: 1 !important; visibility: visible !important; transform: none !important;
+  }
+  .print-break { break-before: page; }
+  .unit-opener { background: #fff !important; color: var(--color-ink) !important; border-top: 3px solid var(--color-ink); }
+  .unit-opener * { color: var(--color-ink) !important; }
+  .avoid-break { break-inside: avoid; }
+  .layout-grid { display: block !important; }
+}

@@ -1,0 +1,59 @@
+---
+import { semana3 as s } from '../../data/contenido';
+import WeekHeader from '../WeekHeader.astro';
+import Block from '../Block.astro';
+import Entry from '../Entry.astro';
+---
+<section id="semana3" data-section="Semana 3" class="mx-auto max-w-5xl px-6 md:px-12">
+  <WeekHeader enc={s.encabezado} numero="03" />
+
+  <Block num={s.clase1.numero} titulo={s.clase1.titulo}>
+    <p class="max-w-3xl text-lg text-ink-soft" data-reveal set:html={s.clase1.intro} />
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {s.clase1.items.map((x, i) => <Entry {...x} tono={i % 2 ? 'crimson' : 'ink'} />)}
+    </div>
+  </Block>
+
+  <Block num={s.clase2.numero} titulo={s.clase2.titulo}>
+    <div class="grid gap-px bg-line md:grid-cols-2">
+      {s.clase2.ejes.map((e) => (
+        <article class="bg-paper p-6 md:p-8" data-reveal>
+          <h3 class="mb-4 text-xl font-medium leading-snug">{e.titulo}</h3>
+          <ul class="space-y-2.5">
+            {e.items.map((it) => (
+              <li class="relative pl-5 text-[0.95rem] before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-crimson">
+                <strong>{it.titulo}</strong> <span class="text-ink-soft">{it.texto}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </Block>
+
+  <Block num={s.clase3.numero} titulo={s.clase3.titulo}>
+    <ol class="grid gap-x-12 md:grid-cols-2">
+      {s.clase3.items.map((it, i) => (
+        <li class="flex gap-5 border-t border-line py-6" data-reveal>
+          <span class="font-display text-3xl font-light leading-none text-crimson">{String(i + 1).padStart(2, '0')}</span>
+          <p class="text-[0.97rem]"><strong>{it.titulo}</strong> <span class="text-ink-soft" set:html={it.texto} /></p>
+        </li>
+      ))}
+    </ol>
+  </Block>
+
+  <Block num={s.clase4.numero} titulo={s.clase4.titulo}>
+    <p class="max-w-3xl font-display text-xl leading-relaxed" data-reveal set:html={s.clase4.intro} />
+    <div class="mt-10 bg-ink p-7 text-paper md:p-10 avoid-break" data-reveal>
+      <h4 class="mb-6 font-sans text-sm font-semibold uppercase tracking-[0.1em] text-gold">{s.clase4.rubricaTitulo}</h4>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {s.clase4.rubrica.map((r) => (
+          <div class="border-t border-paper/25 pt-4">
+            <strong class="block font-display text-lg !text-paper">{r.titulo}</strong>
+            <span class="text-sm text-paper/70">{r.texto}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Block>
+</section>

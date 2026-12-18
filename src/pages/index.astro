@@ -1,0 +1,39 @@
+---
+/**
+ * Página única (one-page) con todo el texto paralelo.
+ * Orden: Portada → Unidad I (S1, S2) → Unidad II (S3, S4) → Unidad III (S5).
+ * Se conservan los mismos id de antes (#semana1, #unidad2…) para que
+ * los enlaces que ya circulaban sigan funcionando.
+ */
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Toc from '../components/Toc.astro';
+import UnitOpener from '../components/UnitOpener.astro';
+import Semana1 from '../components/semanas/Semana1.astro';
+import Semana2 from '../components/semanas/Semana2.astro';
+import Semana3 from '../components/semanas/Semana3.astro';
+import Semana4 from '../components/semanas/Semana4.astro';
+import Semana5 from '../components/semanas/Semana5.astro';
+import { unidades } from '../data/contenido';
+const [u1, u2, u3] = unidades;
+---
+<Base
+  title="Texto Paralelo: Educación del Siglo XXI | Universidad Modular Abierta"
+  description="Texto paralelo de la Escuela de Posgrado, UMA Centro Regional Sonsonate: paradigmas educativos, formación y evaluación por competencias."
+>
+  <main>
+    <Cover />
+    <Toc />
+    <div class="xl:pl-64">
+      <UnitOpener u={u1} />
+      <Semana1 />
+      <Semana2 />
+      <UnitOpener u={u2} />
+      <Semana3 />
+      <Semana4 />
+      <UnitOpener u={u3} />
+      <Semana5 />
+      <div class="h-24"></div>
+    </div>
+  </main>
+</Base>

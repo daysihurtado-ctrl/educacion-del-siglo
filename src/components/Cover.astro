@@ -1,0 +1,66 @@
+---
+import { portada as p } from '../data/contenido';
+// El título se parte en palabras solo para animarlas; el texto es idéntico.
+const palabras = p.titulo.split(' ');
+---
+<section id="portada" data-section="Portada" class="grain relative min-h-[100svh] overflow-hidden px-6 pt-28 pb-16 md:px-12 lg:px-20">
+  <!-- Filete superior institucional -->
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink/15 pb-4 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink" data-intro>
+    <span>{p.universidad}</span>
+    <span aria-hidden="true" class="text-crimson">◆</span>
+    <span class="text-ink-soft">{p.centro}</span>
+    <span aria-hidden="true" class="text-crimson">◆</span>
+    <span class="text-crimson">{p.escuela}</span>
+  </div>
+
+  <div class="mx-auto grid max-w-7xl items-center gap-12 pt-12 lg:grid-cols-12 lg:pt-16">
+    <div class="lg:col-span-7">
+      <h1 class="font-display text-[clamp(3.2rem,9vw,7.5rem)] font-medium leading-[0.92] tracking-[-0.03em] text-ink">
+        {palabras.map((w) => (
+          <><span class="inline-block overflow-hidden pb-[0.08em] align-bottom"><span class="inline-block" data-title-word>{w}</span></span>{' '}</>
+        ))}
+      </h1>
+      <p class="mt-6 font-display text-2xl italic text-crimson md:text-3xl" data-intro>{p.subtitulo}</p>
+
+      <div class="mt-12 grid gap-8">
+        <div data-intro>
+          <p class="kicker mb-2">{p.docenteEtiqueta}</p>
+          <p class="font-display text-xl font-medium leading-snug">{p.docente}</p>
+        </div>
+        <div data-intro>
+          <p class="kicker mb-3">{p.maestrantesEtiqueta}</p>
+          <ul class="grid gap-x-10 gap-y-2 text-[0.98rem] sm:grid-cols-2">
+            {p.maestrantes.map((m, i) => (
+              <li class="flex gap-3"><span class="font-display text-sm tabular-nums text-crimson/70">{String(i + 1).padStart(2, '0')}</span>{m}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-wrap items-center gap-6" data-intro>
+        <a href="#unidad1" class="group inline-flex items-center gap-3 bg-ink px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-paper transition-colors duration-300 hover:bg-crimson no-print">
+          Comenzar lectura
+          <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
+        </a>
+        <p class="text-sm text-ink-soft">{p.lugarFecha}</p>
+      </div>
+    </div>
+
+    <!-- Escudo con anillo de texto giratorio (decorativo) -->
+    <div class="relative mx-auto aspect-square w-full max-w-[22rem] lg:col-span-5 lg:max-w-[30rem]" data-intro-logo>
+      <svg class="absolute inset-0 h-full w-full animate-[spin_60s_linear_infinite] text-ink/70" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="anillo" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" /></defs>
+        <text font-size="7.2" letter-spacing="3.1" fill="currentColor" font-family="Instrument Sans Variable, sans-serif" font-weight="600">
+          <textPath href="#anillo" textLength="562" lengthAdjust="spacing">UNIVERSIDAD MODULAR ABIERTA · ESCUELA DE POSGRADO · SONSONATE ·</textPath>
+        </text>
+      </svg>
+      <div class="absolute inset-[11%] rounded-full border border-ink/15"></div>
+      <img src="/img/logo-uma.png" alt="Escudo de la Universidad Modular Abierta" width="695" height="960"
+           class="absolute inset-[18%] m-auto h-[64%] w-auto object-contain drop-shadow-[0_18px_30px_rgba(15,37,68,0.18)]" />
+    </div>
+  </div>
+
+  <a href="#unidad1" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink-soft md:flex no-print" aria-label="Ir a la Unidad I">
+    <span class="h-10 w-px origin-top animate-pulse bg-ink/40"></span>
+  </a>
+</section>

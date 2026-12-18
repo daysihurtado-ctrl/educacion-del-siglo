@@ -1,0 +1,8 @@
+---
+interface Props { texto: string }
+const { texto } = Astro.props;
+---
+<h3 class="mt-14 mb-6 flex items-center gap-4 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-ink" data-reveal>
+  <span set:html={texto} />
+  <span class="h-px flex-1 bg-line"></span>
+</h3>

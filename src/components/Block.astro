@@ -1,0 +1,15 @@
+---
+/**
+ * Bloque temático dentro de una semana: numeral pequeño + título + filete.
+ * Reemplaza la "academic-card" de Bootstrap: menos cajas, más jerarquía tipográfica.
+ */
+interface Props { num?: string; titulo: string; id?: string }
+const { num, titulo, id } = Astro.props;
+---
+<section id={id} class="py-12 md:py-16 border-t border-line first-of-type:border-t-0">
+  <header class="mb-8 md:mb-10 grid grid-cols-[auto_1fr] items-baseline gap-x-5" data-reveal>
+    {num && <span class="font-display text-sm tabular-nums text-crimson">{num}</span>}
+    <h2 class:list={["text-2xl md:text-[2.1rem] leading-tight font-medium text-ink", !num && "col-span-2"]} set:html={titulo} />
+  </header>
+  <slot />
+</section>

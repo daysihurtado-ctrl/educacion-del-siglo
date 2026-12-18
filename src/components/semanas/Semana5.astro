@@ -1,0 +1,75 @@
+---
+import { semana5 as s } from '../../data/contenido';
+import WeekHeader from '../WeekHeader.astro';
+import Block from '../Block.astro';
+import Entry from '../Entry.astro';
+import Callout from '../Callout.astro';
+const e = s.ejemplo;
+const segColor = ['bg-ink', 'bg-crimson', 'bg-ink-2', 'bg-gold'];
+---
+<section id="semana5" data-section="Semana 5" class="mx-auto max-w-5xl px-6 md:px-12">
+  <WeekHeader enc={s.encabezado} numero="05" />
+
+  <Block num="01" titulo={s.importancia.titulo}>
+    <p class="max-w-3xl font-display text-xl leading-relaxed" data-reveal>{s.importancia.intro}</p>
+    <div class="mt-10 grid gap-10 md:grid-cols-2">
+      {s.importancia.tipos.map((t, i) => <Entry {...t} tono={i ? 'crimson' : 'ink'} />)}
+    </div>
+  </Block>
+
+  <Block num="02" titulo={s.ruta.titulo}>
+    <ol class="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {s.ruta.pasos.map((p, i) => (
+        <li class="group bg-paper p-6 transition-colors duration-500 hover:bg-paper-2" data-reveal>
+          <span class:list={["font-display text-6xl font-light leading-none", i % 2 ? 'text-crimson' : 'text-ink']}>{i + 1}</span>
+          <h4 class="mt-4 mb-1.5 text-lg font-medium">{p.titulo}</h4>
+          <p class="text-[0.95rem] text-ink-soft">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </Block>
+
+  <Block num="03" titulo={e.titulo}>
+    <p class="max-w-3xl text-lg" data-reveal set:html={e.tarea} />
+
+    <!-- Visualización de la ponderación (decorativa: los datos están en la tabla) -->
+    <figure class="mt-10 no-print" aria-hidden="true" data-reveal>
+      <div class="flex h-14 w-full overflow-hidden">
+        {e.criterios.map((c, i) => (
+          <div class:list={["relative h-full origin-left", segColor[i]]} style={`width:${c.ponderacion}%`} data-bar>
+            <span class:list={["absolute left-3 top-1/2 -translate-y-1/2 font-display text-lg font-semibold", i === 3 ? 'text-ink' : 'text-paper']}>{c.ponderacion}%</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-3 flex w-full text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+        {e.criterios.map((c) => <span class="pr-2" style={`width:${c.ponderacion}%`}>{c.nombre}</span>)}
+      </div>
+    </figure>
+
+    <div class="mt-10 overflow-x-auto" data-reveal>
+      <table class="tabla min-w-[36rem]">
+        <thead>
+          <tr>{e.columnas.map((c, i) => <th class:list={[i > 0 && '!text-center']}>{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {e.criterios.map((c) => (
+            <tr>
+              <td><strong>{c.nombre}</strong> <span class="text-ink-soft">{c.detalle}</span></td>
+              <td class="text-center font-display text-lg font-semibold"><span data-count={c.ponderacion}>{c.ponderacion}</span>%</td>
+              <td class="text-center tabular-nums">{c.puntaje}</td>
+              <td class="text-center">{c.escala}</td>
+            </tr>
+          ))}
+          <tr class="!bg-ink text-paper">
+            <td class="font-semibold">{e.total.nombre}</td>
+            <td class="text-center font-display text-lg font-semibold">{e.total.ponderacion}</td>
+            <td class="text-center font-semibold tabular-nums">{e.total.puntaje}</td>
+            <td class="text-center">{e.total.escala}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-10"><Callout><p set:html={e.calibracion} /></Callout></div>
+  </Block>
+</section>

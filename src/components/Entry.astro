@@ -1,0 +1,15 @@
+---
+/** Entrada de concepto: filete superior + título + texto. `sub` es una línea secundaria opcional. */
+interface Props { titulo: string; texto: string; sub?: string; tono?: 'ink' | 'crimson' }
+const { titulo, texto, sub, tono = 'ink' } = Astro.props;
+---
+<article class="group relative pt-5" data-reveal>
+  <span class:list={[
+    "absolute left-0 top-0 h-[2px] w-10 transition-all duration-500 ease-out-expo group-hover:w-full",
+    tono === 'crimson' ? 'bg-crimson' : 'bg-ink'
+  ]}></span>
+  <span class="absolute left-0 top-0 h-px w-full bg-line -z-10"></span>
+  {sub && <p class="kicker mb-1.5 !text-ink-soft">{sub}</p>}
+  <h3 class="text-lg md:text-xl font-medium leading-snug mb-2" set:html={titulo} />
+  <p class="text-[0.97rem] text-ink-soft" set:html={texto} />
+</article>
