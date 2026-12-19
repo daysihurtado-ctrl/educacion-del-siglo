@@ -1,48 +1,49 @@
 ---
 /**
- * Página única (one-page) con todo el texto paralelo.
- * Orden: Portada → Introducción → Objetivos → Unidad I (S1, S2) → Unidad II (S3, S4)
- *        → Unidad III (S5) → Conclusión → Bibliografía.
- * Se conservan los mismos id de antes (#semana1, #unidad2…) para que
- * los enlaces que ya circulaban sigan funcionando.
+ * Portada + mapa del documento. Cada capítulo vive en su propia ruta
+ * (ver src/data/capitulos.ts). Los enlaces viejos con #semana1, #unidad2…
+ * se redirigen a su nueva página con el script de abajo.
  */
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
-import Toc from '../components/Toc.astro';
 import UnitOpener from '../components/UnitOpener.astro';
-import Semana1 from '../components/semanas/Semana1.astro';
-import Semana2 from '../components/semanas/Semana2.astro';
-import Semana3 from '../components/semanas/Semana3.astro';
-import Semana4 from '../components/semanas/Semana4.astro';
-import Semana5 from '../components/semanas/Semana5.astro';
-import Introduccion from '../components/extras/Introduccion.astro';
-import Objetivos from '../components/extras/Objetivos.astro';
-import Conclusion from '../components/extras/Conclusion.astro';
-import Bibliografia from '../components/extras/Bibliografia.astro';
 import { unidades } from '../data/contenido';
-const [u1, u2, u3] = unidades;
+import { capitulos, href } from '../data/capitulos';
+const intro = capitulos[0];
+const fin = capitulos[capitulos.length - 1];
+const redir = Object.fromEntries(capitulos.map((c) => [c.ancla, href(c.slug)]));
 ---
 <Base
   title="Texto Paralelo: Educación del Siglo XXI | Universidad Modular Abierta"
   description="Texto paralelo de la Escuela de Posgrado, UMA Centro Regional Sonsonate: paradigmas educativos, formación y evaluación por competencias."
+  actual=""
 >
-  <main>
+  <script is:inline define:vars={{ redir }}>
+    // Compatibilidad: /#semana3 → /semana-3
+    var h = location.hash.slice(1);
+    if (redir[h]) location.replace(redir[h]);
+  </script>
+  <main id="contenido">
     <Cover />
-    <Toc />
-    <div class="xl:pl-64">
-      <Introduccion />
-      <Objetivos />
-      <UnitOpener u={u1} />
-      <Semana1 />
-      <Semana2 />
-      <UnitOpener u={u2} />
-      <Semana3 />
-      <Semana4 />
-      <UnitOpener u={u3} />
-      <Semana5 />
-      <Conclusion />
-      <Bibliografia />
-      <div class="h-24"></div>
-    </div>
+
+    <section id="mapa" data-section="Contenido" class="mx-auto max-w-5xl px-6 py-20 md:px-12 md:py-28">
+      <p class="kicker mb-4" data-reveal>Mapa del documento</p>
+      <h2 class="mb-12 text-4xl font-medium leading-[1.05] md:text-5xl" data-reveal>Elige por dónde empezar</h2>
+      <a href={href(intro.slug)} class="group grid gap-2 border-y border-line py-8 transition-colors hover:bg-paper-2 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8 md:px-4" data-reveal>
+        <span class="kicker">{intro.grupo}</span>
+        <span class="font-display text-2xl leading-snug transition-colors group-hover:text-crimson">{intro.titulo}</span>
+        <span class="hidden text-xl text-ink-soft transition-transform group-hover:translate-x-1 md:block">→</span>
+      </a>
+    </section>
+
+    {unidades.map((u) => <UnitOpener u={u} />)}
+
+    <section class="mx-auto max-w-5xl px-6 py-20 md:px-12">
+      <a href={href(fin.slug)} class="group grid gap-2 border-y border-line py-8 transition-colors hover:bg-paper-2 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8 md:px-4" data-reveal>
+        <span class="kicker">{fin.grupo}</span>
+        <span class="font-display text-2xl leading-snug transition-colors group-hover:text-crimson">{fin.titulo}</span>
+        <span class="hidden text-xl text-ink-soft transition-transform group-hover:translate-x-1 md:block">→</span>
+      </a>
+    </section>
   </main>
 </Base>

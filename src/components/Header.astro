@@ -1,11 +1,14 @@
 ---
-import { unidades, preliminares, cierre } from '../data/contenido';
+import { capitulos, href } from '../data/capitulos';
+interface Props { actual?: string }
+const { actual = '' } = Astro.props;
+const grupos = [...new Set(capitulos.map((c) => c.grupo))];
 ---
 <div class="no-print">
   <div class="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-crimson" data-progress></div>
   <header class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color] duration-300 data-[scrolled]:border-line data-[scrolled]:bg-paper/85 data-[scrolled]:backdrop-blur-md" data-header>
     <div class="flex h-16 items-center gap-4 px-5 md:px-8">
-      <a href="#portada" class="flex items-center gap-3" aria-label="Ir a la portada">
+      <a href="/" class="flex items-center gap-3" aria-label="Ir a la portada">
         <img src="/img/logo-uma.png" alt="" width="29" height="40" class="h-10 w-auto" />
         <span class="hidden font-display text-[0.98rem] font-semibold leading-tight sm:block">UMA <span class="text-crimson">·</span> Texto Paralelo</span>
       </a>
@@ -26,19 +29,19 @@ import { unidades, preliminares, cierre } from '../data/contenido';
       </button>
     </div>
     <nav class="px-6 py-6">
-      <a href="#portada" class="block py-2 font-display text-lg">Portada</a>
-      {preliminares.map((x) => <a href={`#${x.id}`} class="block py-1 leading-snug">{x.titulo}</a>)}
-      {unidades.map((u) => (
-        <div class="mt-5 border-t border-line pt-4">
-          <a href={`#${u.id}`} class="kicker block">{u.badge.split(' · ')[0]}</a>
-          {u.semanas.map((s) => (
-            <a href={`#${s.id}`} class="mt-2 block py-1 leading-snug"><span class="text-ink-soft">{s.badge}:</span> {s.titulo}</a>
+      <a href="/" class="block py-2 font-display text-lg">Portada</a>
+      {grupos.map((g) => (
+        <div class="mt-4 border-t border-line pt-4">
+          <p class="kicker">{g}</p>
+          {capitulos.filter((c) => c.grupo === g).map((c) => (
+            <a href={href(c.slug)} aria-current={c.slug === actual ? 'page' : undefined}
+               class="mt-1 flex gap-3 rounded-sm px-2 py-2 leading-snug aria-[current=page]:bg-ink aria-[current=page]:text-paper">
+              <span class="shrink-0 text-ink-soft [[aria-current=page]_&]:text-gold">{c.corto}</span>
+              <span>{c.titulo}</span>
+            </a>
           ))}
         </div>
       ))}
-      <div class="mt-5 border-t border-line pt-4">
-        {cierre.map((x) => <a href={`#${x.id}`} class="block py-1 leading-snug">{x.titulo}</a>)}
-      </div>
     </nav>
   </dialog>
 </div>
