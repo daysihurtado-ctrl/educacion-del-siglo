@@ -5,9 +5,9 @@ interface Props { actual: string }
 const { actual } = Astro.props;
 const grupos = [...new Set(capitulos.map((c) => c.grupo))];
 ---
-<aside class="no-print fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col border-r border-line bg-paper/60 px-7 py-10 xl:flex" aria-label="Índice del documento">
+<aside class="no-print fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col border-r border-line bg-paper px-7 py-10 opacity-0 transition-opacity duration-300 data-[visible]:opacity-100 data-[visible]:pointer-events-auto pointer-events-none xl:flex" data-toc aria-label="Índice del documento">
   <a href="/" class="kicker mb-6 hover:text-crimson">← Portada</a>
-  <nav class="flex-1 space-y-6 overflow-y-auto pr-2 text-sm">
+  <nav class="flex-1 space-y-6 overflow-y-auto pr-2 text-sm [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent]">
     {grupos.map((g) => (
       <div>
         <p class="font-display text-[0.95rem] font-semibold text-ink">{g}</p>
