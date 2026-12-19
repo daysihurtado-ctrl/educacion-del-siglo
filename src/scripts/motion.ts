@@ -32,7 +32,9 @@ if (!reduce) {
 function irA(hash: string, inmediato = false) {
   const el = hash && hash !== '#' ? document.getElementById(hash.slice(1)) : null;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: hash === '#portada' ? 0 : -72, immediate: inmediato });
+  // Deja espacio para la cabecera (64px) y, en capítulos, la barra de chips
+  const off = hash === '#portada' ? 0 : chipsWrap ? -128 : -72;
+  if (lenis) lenis.scrollTo(el, { offset: off, immediate: inmediato });
   else el.scrollIntoView({ behavior: inmediato ? 'auto' : 'smooth' });
   history.replaceState(null, '', hash);
 }
@@ -47,13 +49,15 @@ document.addEventListener('click', (e) => {
 
 /* ---------- 2. Menú (índice) móvil con <dialog> nativo ---------- */
 const menu = $<HTMLDialogElement>('[data-menu]');
-$('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
+$$('[data-menu-open]').forEach((b) => b.addEventListener('click', () => menu?.showModal()));
 $('[data-menu-close]')?.addEventListener('click', () => menu?.close());
 menu?.addEventListener('click', (e) => e.target === menu && menu.close()); // clic en el fondo
 
 /* ---------- 3. Barra de progreso, cabecera e índice lateral ---------- */
 const progress = $('[data-progress]');
 const progressText = $('[data-progress-text]');
+const progressMini = $('[data-progress-mini]');
+const chipsWrap = $('[data-chips-wrap]');
 const header = $('[data-header]');
 const toc = $('[data-toc]');
 const cover = $('#portada');
@@ -63,6 +67,7 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
   const p = max > 0 ? scrollY / max : 0;
   if (progress) progress.style.transform = `scaleX(${p})`;
+  if (progressMini) progressMini.style.transform = `scaleX(${p})`;
   if (progressText) progressText.textContent = String(Math.round(p * 100));
   header?.toggleAttribute('data-scrolled', scrollY > 40);
   const pasadaPortada = cover ? cover.getBoundingClientRect().bottom < 120 : true;
@@ -95,11 +100,39 @@ const io = new IntersectionObserver(
 );
 secciones.forEach((s) => io.observe(s));
 
+/* ---------- 4b. Chips de secciones del capítulo (navegación rápida en móvil) ---------- */
+const chipsBox = $('[data-chips]');
+const bloques = $$('[data-block]').filter((b) => b.id);
+if (chipsBox && chipsWrap && bloques.length > 1) {
+  chipsWrap.hidden = false;
+  const chips = bloques.map((b, i) => {
+    const a = document.createElement('a');
+    a.href = `#${b.id}`;
+    a.className =
+      'shrink-0 max-w-[15rem] truncate whitespace-nowrap rounded-full border border-line px-4 py-1.5 text-[0.8rem] font-medium text-ink-soft transition-colors data-[on]:border-ink data-[on]:bg-ink data-[on]:text-paper';
+    a.textContent = `${String(i + 1).padStart(2, '0')} · ${b.dataset.block}`;
+    chipsBox.appendChild(a);
+    return a;
+  });
+  // Resalta el bloque en pantalla y desplaza el chip activo a la vista
+  let previo = -1;
+  const marcar = () => {
+    let k = 0;
+    bloques.forEach((b, i) => b.getBoundingClientRect().top < innerHeight * 0.4 && (k = i));
+    if (k === previo) return;
+    previo = k;
+    chips.forEach((c, i) => c.toggleAttribute('data-on', i === k));
+    const c = chips[k];
+    chipsBox.scrollTo({ left: c.offsetLeft - chipsBox.clientWidth / 2 + c.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+}
+
 /* ---------- 5. Animaciones (solo si se permite movimiento) ---------- */
 if (!reduce) {
-  // 5a. Entrada de la portada
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  intro
+  // 5a. Entrada de la portada (solo existe en la página de inicio)
+  if (cover) gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from('[data-title-word]', { yPercent: 110, duration: 1.3, stagger: 0.09 })
     .from('[data-intro]', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, '-=0.95')
     .from('[data-intro-logo]', { scale: 0.85, autoAlpha: 0, rotate: -8, duration: 1.6 }, 0.2);

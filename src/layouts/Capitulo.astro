@@ -1,0 +1,70 @@
+---
+/**
+ * Layout de cada capítulo. Aporta lo que antes faltaba en móvil:
+ *  - Chips de secciones (se generan solos a partir de los bloques [data-block]).
+ *  - Barra inferior fija con Anterior / posición / Siguiente.
+ *  - Tarjetas grandes de "Siguiente capítulo" al final.
+ */
+import Base from './Base.astro';
+import Toc from '../components/Toc.astro';
+import { capitulos, href } from '../data/capitulos';
+interface Props { slug: string; title: string; description: string }
+const { slug, title, description } = Astro.props;
+const i = capitulos.findIndex((c) => c.slug === slug);
+const actual = capitulos[i];
+const prev = capitulos[i - 1];
+const next = capitulos[i + 1];
+---
+<Base title={title} description={description} actual={slug}>
+  <Toc actual={slug} />
+  <main id="contenido" class="xl:pl-64 pt-16">
+    <!-- Chips de secciones (rellenados por motion.ts) -->
+    <nav class="no-print sticky top-16 z-40 border-b border-line bg-paper/90 backdrop-blur-md" aria-label="Secciones del capítulo" data-chips-wrap hidden>
+      <div class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-6 py-3 md:px-12 [scrollbar-width:none]" data-chips></div>
+    </nav>
+
+    <slot />
+
+    <!-- Siguiente / anterior -->
+    <nav class="no-print mx-auto mt-20 grid max-w-5xl gap-4 px-6 pb-28 md:grid-cols-2 md:px-12 xl:pb-24" aria-label="Capítulos">
+      {prev ? (
+        <a href={href(prev.slug)} class="group border border-line p-6 transition-colors hover:border-ink hover:bg-paper-2">
+          <span class="kicker">← Anterior · {prev.grupo}</span>
+          <span class="mt-2 block font-display text-xl leading-snug">{prev.titulo}</span>
+        </a>
+      ) : (
+        <a href="/" class="group border border-line p-6 transition-colors hover:border-ink hover:bg-paper-2">
+          <span class="kicker">← Portada</span>
+          <span class="mt-2 block font-display text-xl leading-snug">Volver al inicio</span>
+        </a>
+      )}
+      {next ? (
+        <a href={href(next.slug)} class="group bg-ink p-6 text-paper transition-colors hover:bg-crimson md:text-right">
+          <span class="kicker !text-gold group-hover:!text-paper">Siguiente · {next.grupo} →</span>
+          <span class="mt-2 block font-display text-xl leading-snug">{next.titulo}</span>
+        </a>
+      ) : (
+        <a href="/" class="group bg-ink p-6 text-paper transition-colors hover:bg-crimson md:text-right">
+          <span class="kicker !text-gold group-hover:!text-paper">Fin del texto ✓</span>
+          <span class="mt-2 block font-display text-xl leading-snug">Volver a la portada</span>
+        </a>
+      )}
+    </nav>
+  </main>
+
+  <!-- Barra inferior móvil -->
+  <nav class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/95 backdrop-blur-md xl:hidden" style="padding-bottom: env(safe-area-inset-bottom)" aria-label="Navegación rápida">
+    <div class="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-2">
+      {prev ? <a href={href(prev.slug)} class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-ink-soft" aria-label={`Anterior: ${prev.titulo}`}>‹ <span class="truncate">{prev.corto}</span></a>
+            : <a href="/" class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-ink-soft">‹ Portada</a>}
+      <button type="button" data-menu-open class="flex flex-col items-center px-4 leading-tight" aria-haspopup="dialog">
+        <span class="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-crimson">{actual.corto}</span>
+        <span class="text-xs tabular-nums text-ink-soft">{i + 1} de {capitulos.length} · Índice</span>
+      </button>
+      {next ? <a href={href(next.slug)} class="flex items-center justify-end gap-1.5 px-3 py-2 text-sm font-semibold text-ink" aria-label={`Siguiente: ${next.titulo}`}><span class="truncate">{next.corto}</span> ›</a>
+            : <a href="/" class="flex items-center justify-end gap-1.5 px-3 py-2 text-sm font-semibold text-ink">Inicio ›</a>}
+    </div>
+    <!-- progreso del capítulo -->
+    <div class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-crimson" data-progress-mini></div>
+  </nav>
+</Base>

@@ -1,0 +1,35 @@
+---
+/**
+ * Genera una página por capítulo (/introduccion, /semana-1 … /conclusion).
+ * Los componentes de contenido son los mismos de antes: solo cambió
+ * cómo se reparten en páginas.
+ */
+import Capitulo from '../layouts/Capitulo.astro';
+import { capitulos } from '../data/capitulos';
+import Introduccion from '../components/extras/Introduccion.astro';
+import Objetivos from '../components/extras/Objetivos.astro';
+import Conclusion from '../components/extras/Conclusion.astro';
+import Bibliografia from '../components/extras/Bibliografia.astro';
+import Semana1 from '../components/semanas/Semana1.astro';
+import Semana2 from '../components/semanas/Semana2.astro';
+import Semana3 from '../components/semanas/Semana3.astro';
+import Semana4 from '../components/semanas/Semana4.astro';
+import Semana5 from '../components/semanas/Semana5.astro';
+
+export function getStaticPaths() {
+  return capitulos.map((c) => ({ params: { capitulo: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const vistas: Record<string, any[]> = {
+  introduccion: [Introduccion, Objetivos],
+  'semana-1': [Semana1],
+  'semana-2': [Semana2],
+  'semana-3': [Semana3],
+  'semana-4': [Semana4],
+  'semana-5': [Semana5],
+  conclusion: [Conclusion, Bibliografia],
+};
+---
+<Capitulo slug={c.slug} title={`${c.corto}: ${c.titulo} | Texto Paralelo · UMA`} description={`${c.grupo} · ${c.titulo}. Texto paralelo de la Escuela de Posgrado, UMA Centro Regional Sonsonate.`}>
+  {vistas[c.slug].map((V) => <V />)}
+</Capitulo>

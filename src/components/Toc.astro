@@ -1,20 +1,23 @@
 ---
-import { unidades } from '../data/contenido';
+/** Índice lateral (escritorio ≥ xl): lista de capítulos, marca el actual. */
+import { capitulos, href } from '../data/capitulos';
+interface Props { actual: string }
+const { actual } = Astro.props;
+const grupos = [...new Set(capitulos.map((c) => c.grupo))];
 ---
-<aside class="no-print fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col border-r border-line bg-paper/60 px-7 py-10 opacity-0 transition-opacity duration-500 data-[visible]:opacity-100 xl:flex" data-toc aria-label="Índice del documento">
-  <p class="kicker mb-6">Índice</p>
-  <nav class="flex-1 space-y-7 overflow-y-auto pr-2 text-sm">
-    {unidades.map((u) => (
+<aside class="no-print fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col border-r border-line bg-paper/60 px-7 py-10 xl:flex" aria-label="Índice del documento">
+  <a href="/" class="kicker mb-6 hover:text-crimson">← Portada</a>
+  <nav class="flex-1 space-y-6 overflow-y-auto pr-2 text-sm">
+    {grupos.map((g) => (
       <div>
-        <a href={`#${u.id}`} data-toc-link={u.id} class="block font-display text-[0.95rem] font-semibold text-ink transition-colors hover:text-crimson data-[active]:text-crimson">
-          {u.badge.split(' · ')[0]}
-        </a>
+        <p class="font-display text-[0.95rem] font-semibold text-ink">{g}</p>
         <ul class="mt-2 space-y-1 border-l border-line">
-          {u.semanas.map((s) => (
+          {capitulos.filter((c) => c.grupo === g).map((c) => (
             <li>
-              <a href={`#${s.id}`} data-toc-link={s.id} class="-ml-px block border-l-2 border-transparent py-1 pl-4 leading-snug text-ink-soft transition-colors hover:text-ink data-[active]:border-crimson data-[active]:text-ink">
-                <span class="block text-[0.68rem] font-semibold uppercase tracking-[0.14em]">{s.badge}</span>
-                {s.titulo}
+              <a href={href(c.slug)} aria-current={c.slug === actual ? 'page' : undefined}
+                 class="-ml-px block border-l-2 border-transparent py-1 pl-4 leading-snug text-ink-soft transition-colors hover:text-ink aria-[current=page]:border-crimson aria-[current=page]:text-ink">
+                <span class="block text-[0.68rem] font-semibold uppercase tracking-[0.14em]">{c.corto}</span>
+                {c.titulo}
               </a>
             </li>
           ))}
@@ -22,5 +25,5 @@ import { unidades } from '../data/contenido';
       </div>
     ))}
   </nav>
-  <p class="mt-6 text-xs text-ink-soft"><span data-progress-text>0</span>% leído</p>
+  <p class="mt-6 text-xs text-ink-soft"><span data-progress-text>0</span>% del capítulo</p>
 </aside>

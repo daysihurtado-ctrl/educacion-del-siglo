@@ -1,5 +1,6 @@
 ---
 import type { Unidad } from '../data/contenido';
+import { hrefSemana } from '../data/capitulos';
 interface Props { u: Unidad }
 const { u } = Astro.props;
 ---
@@ -15,7 +16,7 @@ const { u } = Astro.props;
     <ul class="mt-14 border-t border-paper/20">
       {u.semanas.map((s) => (
         <li data-reveal>
-          <a href={`#${s.id}`} class="group grid gap-3 border-b border-paper/20 py-7 md:grid-cols-[9rem_1fr_auto] md:items-start md:gap-8">
+          <a href={hrefSemana(s.id)} class="group grid gap-3 border-b border-paper/20 py-7 md:grid-cols-[9rem_1fr_auto] md:items-start md:gap-8">
             <span class="kicker !text-gold pt-1">{s.badge}</span>
             <span>
               <span class="block font-display text-2xl leading-snug text-paper transition-colors group-hover:text-gold">{s.titulo}</span>

@@ -1,0 +1,18 @@
+---
+import { objetivos as d } from '../../data/contenido';
+import SeccionTexto from './SeccionTexto.astro';
+import Subtitulo from '../Subtitulo.astro';
+---
+<SeccionTexto id={d.id} etiqueta={d.etiqueta} titulo={d.titulo}>
+  <Subtitulo texto={d.generalTitulo} />
+  <p class="border-l-2 border-crimson pl-6 font-display text-xl leading-relaxed md:text-2xl" data-reveal>{d.general}</p>
+  <Subtitulo texto={d.especificosTitulo} />
+  <ol>
+    {d.especificos.map((t, i) => (
+      <li class="grid grid-cols-[auto_1fr] gap-x-5 border-b border-line py-6" data-reveal>
+        <span class="font-display text-sm tabular-nums text-crimson">{String(i + 1).padStart(2, '0')}</span>
+        <p class="text-lg leading-relaxed text-ink-soft">{t}</p>
+      </li>
+    ))}
+  </ol>
+</SeccionTexto>
