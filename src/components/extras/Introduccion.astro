@@ -1,0 +1,9 @@
+---
+import { introduccion as d } from '../../data/contenido';
+import SeccionTexto from './SeccionTexto.astro';
+---
+<SeccionTexto id={d.id} etiqueta={d.etiqueta} titulo={d.titulo}>
+  {d.parrafos.map((p, i) => (
+    <p class:list={['mb-6 leading-relaxed', i === 0 ? 'font-display text-xl md:text-2xl' : 'text-lg text-ink-soft']} data-reveal set:html={p} />
+  ))}
+</SeccionTexto>

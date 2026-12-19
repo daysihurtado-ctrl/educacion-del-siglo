@@ -1,9 +1,10 @@
 ---
-import { unidades } from '../data/contenido';
+import { unidades, preliminares, cierre } from '../data/contenido';
 ---
 <aside class="no-print fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col border-r border-line bg-paper/60 px-7 py-10 opacity-0 transition-opacity duration-500 data-[visible]:opacity-100 xl:flex" data-toc aria-label="Índice del documento">
   <p class="kicker mb-6">Índice</p>
   <nav class="flex-1 space-y-7 overflow-y-auto pr-2 text-sm">
+    <div class="space-y-2">{preliminares.map((x) => <a href={`#${x.id}`} data-toc-link={x.id} class="block font-display text-[0.95rem] font-semibold text-ink transition-colors hover:text-crimson data-[active]:text-crimson">{x.titulo}</a>)}</div>
     {unidades.map((u) => (
       <div>
         <a href={`#${u.id}`} data-toc-link={u.id} class="block font-display text-[0.95rem] font-semibold text-ink transition-colors hover:text-crimson data-[active]:text-crimson">
@@ -21,6 +22,7 @@ import { unidades } from '../data/contenido';
         </ul>
       </div>
     ))}
+    <div class="space-y-2">{cierre.map((x) => <a href={`#${x.id}`} data-toc-link={x.id} class="block font-display text-[0.95rem] font-semibold text-ink transition-colors hover:text-crimson data-[active]:text-crimson">{x.titulo}</a>)}</div>
   </nav>
   <p class="mt-6 text-xs text-ink-soft"><span data-progress-text>0</span>% leído</p>
 </aside>

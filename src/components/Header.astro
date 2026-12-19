@@ -1,5 +1,5 @@
 ---
-import { unidades } from '../data/contenido';
+import { unidades, preliminares, cierre } from '../data/contenido';
 ---
 <div class="no-print">
   <div class="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-crimson" data-progress></div>
@@ -27,6 +27,7 @@ import { unidades } from '../data/contenido';
     </div>
     <nav class="px-6 py-6">
       <a href="#portada" class="block py-2 font-display text-lg">Portada</a>
+      {preliminares.map((x) => <a href={`#${x.id}`} class="block py-1 leading-snug">{x.titulo}</a>)}
       {unidades.map((u) => (
         <div class="mt-5 border-t border-line pt-4">
           <a href={`#${u.id}`} class="kicker block">{u.badge.split(' · ')[0]}</a>
@@ -35,6 +36,9 @@ import { unidades } from '../data/contenido';
           ))}
         </div>
       ))}
+      <div class="mt-5 border-t border-line pt-4">
+        {cierre.map((x) => <a href={`#${x.id}`} class="block py-1 leading-snug">{x.titulo}</a>)}
+      </div>
     </nav>
   </dialog>
 </div>

@@ -709,3 +709,75 @@ export const pie = {
   linea: 'Centro Regional Sonsonate · Escuela de Posgrado',
   derechos: 'Texto Paralelo: Educación del Siglo XXI © 2026 · Todos los derechos reservados',
 };
+
+/* =============================================================
+   PRELIMINARES Y CIERRE (texto completo del PDF final)
+   ============================================================= */
+export type SeccionExtra = { id: string; etiqueta: string; titulo: string };
+
+export const introduccion = {
+  id: 'introduccion',
+  etiqueta: 'Preliminares',
+  titulo: 'Introducción',
+  parrafos: [
+    'La evolución de las demandas sociales, científicas y tecnológicas en la era contemporánea exige una transformación profunda y urgente de los modelos educativos tradicionales. Durante décadas, la educación superior ha reproducido un esquema industrial derivado de los siglos XIX y XX, caracterizado por programas de estudio enciclopédicos, la transmisión pasiva y unidireccional de contenidos factuales centrada en el docente y sistemas de evaluación sumativos enfocados en la memorización de corto plazo. Frente a este escenario estático, el siglo XXI demanda la formación de personas capaces de desenvolverse con solvencia en un entorno hiperconectado, automatizado, incierto y en constante mutación. En este marco se inscribe el presente Texto Paralelo, desarrollado en la Escuela de Posgrado de la Universidad Modular Abierta como un espacio de reflexión crítica, deconstrucción pedagógica y sistematización teórica sobre las nuevas arquitecturas del aprendizaje universitario.',
+    'El soporte epistemológico de esta transición se fundamenta en marcos teóricos contemporáneos que conciben el conocimiento no como un producto estático que se transmite, sino como un proceso activo, social y conectado de construcción. Sobresale el constructivismo de Piaget y Vygotsky, que postula al estudiante como el arquitecto activo de sus estructuras cognitivas a través de la interacción con el entorno y sus experiencias previas; el aprendizaje significativo de Ausubel, que exige una articulación lógica entre los saberes previos y los nuevos esquemas conceptuales; y el conectivismo de George Siemens, que reinterpreta el aprendizaje para la era digital como la capacidad de navegar, filtrar y conectar redes complejas de información y fuentes en tiempo real. Esta base teórica se alinea de forma directa con los pilares de la educación instaurados por la UNESCO (Informe Delors), los cuales establecen que la formación humana debe integrar el aprender a conocer, el aprender a hacer, el aprender a vivir juntos y el aprender a ser.',
+    'Para operacionalizar estos principios en el aula de nivel superior, resulta indispensable migrar hacia la Formación Basada en Competencias (FBC) en coherencia con los lineamientos internacionales de la OCDE y la UNESCO. La competencia pedagógica se concibe como la movilización holística, ética y eficaz de tres dimensiones indivisibles: el saber conocer (dimensión conceptual y dominio teórico declarativo), el saber hacer (dimensión procedimental y habilidad técnica para resolver problemas reales) y el saber ser y convivir (dimensión actitudinal, ética, axiológica y socioemocional). La práctica docente contemporánea exige superar la fragmentación de estos saberes, integrándolos de manera simultánea en el diseño curricular a través de un desglose técnico riguroso que traduzca el perfil de egreso en elementos de competencia, criterios de desempeño y evidencias observables.',
+    'Asimismo, esta reestructuración del aprendizaje requiere el despliegue de metodologías activas y arquitecturas dinámicas que sustituyan la recepción pasiva por la indagación y la creación. Estrategias como el Aprendizaje Basado en Proyectos (ABP), el Aprendizaje Basado en Retos (ABR) y el método de casos colocan al estudiante ante situaciones dilemáticas del contexto profesional. Del mismo modo, el Aula Invertida (<em>Flipped Classroom</em>) optimiza el tiempo presencial trasladando la apropiación teórica al estudio autónomo previo; la gamificación bajo el modelo RAMP (Relación, Autonomía, Maestría y Propósito) impulsa la motivación intrínseca; y la integración interdisciplinaria del enfoque STEAM conjuga el pensamiento convergente de la ciencia con la creatividad y sensibilidad ética de las artes. En este ecosistema, la incorporación de la Inteligencia Artificial aplicada se asume desde una auditoría crítica y ética, entendiéndola como una aliada pedagógica para la mediación cognitiva sin comprometer la integridad académica.',
+  ],
+};
+
+export const objetivos = {
+  id: 'objetivos',
+  etiqueta: 'Preliminares',
+  titulo: 'Objetivos',
+  generalTitulo: 'Objetivo general',
+  general:
+    'Analizar los fundamentos epistemológicos, didácticos y socioformativos del paradigma educativo del Siglo XXI, mediante la integración de los pilares de la UNESCO, la Formación Basada en Competencias (FBC) y las metodologías activas, para sustentar la transformación e innovación de la praxis docente en la educación superior.',
+  especificosTitulo: 'Objetivos específicos',
+  especificos: [
+    'Fundamentar los principios teóricos del constructivismo, el conectivismo y los cinco pilares de la educación de la UNESCO (aprender a conocer, hacer, vivir juntos, ser y transformar), contrastando el viraje socioformativo frente a las inercias del modelo transmisivo e industrial tradicional.',
+    'Diseñar propuestas didácticas integradas a través del uso de metodologías activas (Aprendizaje Basado en Proyectos, Aula Invertida, Gamificación RAMP y enfoque STEAM), asegurando la operacionalización sinérgica de los tres saberes esenciales (saber conocer, saber hacer y saber ser/convivir) en escenarios realistas de aprendizaje.',
+    'Evaluar el desempeño académico y profesional mediante el enfoque socioformativo y la aplicación de rúbricas analíticas, promoviendo el desarrollo de niveles superiores de dominio cognoscente, la autorregulación metacognitiva y el uso ético-crítico de la Inteligencia Artificial en la gestión pedagógica.',
+  ],
+};
+
+export const conclusion = {
+  id: 'conclusion',
+  etiqueta: 'Cierre',
+  titulo: 'Conclusión',
+  parrafos: [
+    'En conclusión, este texto paralelo reafirma que la formación de posgrado en educación superior debe traducirse en un compromiso de aprendizaje a lo largo de la vida (<em>lifelong learning</em>). Al fortalecer las competencias didáctico-metodológica, evaluativa, socioambiental e investigativo-reflexiva, los maestrantes asumen el desafío histórico de liderar aulas innovadoras, inclusivas y sostenibles, capaces de formar ciudadanas y ciudadanos críticos, éticos y aptos para responder a los grandes retos del siglo XXI.',
+    'El recorrido reflexivo y técnico realizado evidencia que la educación del siglo XXI no admite simples retoques cosméticos o ajustes administrativos superficiales en los planes de estudio. Por el contrario, la superación del paradigma memorístico y transmisionista exige una auténtica metamorfosis en la identidad del docente universitario, quien debe abandonar definitivamente el rol de poseedor exclusivo del conocimiento o conferencista pasivo para asumirse como un mediador cognitivo, diseñador de experiencias significativas y agente de transformación social. Esta reconfiguración pedagógica sitúa la mediación en el centro del proceso educativo, asegurando que el estudiante adquiera las herramientas para autorregular su aprendizaje y actuar con idoneidad ante la complejidad del mundo contemporáneo.',
+    'Uno de los hallazgos conceptuales que pudimos dilucidar en este texto paralelo radica en la articulación indivisible e interdependiente de los tres saberes didácticos esenciales. Se ha demostrado que el saber conocer pierde su sentido si no se traduce en un saber hacer operativo capaz de resolver problemas concretos; a su vez, la destreza técnica resulta insuficiente e insostenible si no está guiada por el saber ser y convivir, que aporta la dimensión ética, socioemocional, empática y de responsabilidad ciudadana. La operacionalización didáctica exige romper la fragmentación curricular tradicional y construir escenarios de aprendizaje holísticos donde el estudiante movilice estos tres dominios de manera simultánea en cada desempeño.',
+    'La integración sinérgica de metodologías activas tales como el Aprendizaje Basado en Proyectos (ABP), el Aprendizaje Basado en Retos (ABR), el Aula Invertida (<em>Flipped Classroom</em>), la gamificación bajo el modelo RAMP y el enfoque transdisciplinario STEAM constituye el motor operacional para erradicar la pasividad estudiantil. Estas metodologías activan arquitecturas dinámicas de alto nivel cognitivo que conducen al alumnado a través del procesamiento de información, la construcción de esquemas dinámicos, la flexibilidad para transferir aprendizajes a escenarios inéditos y la metacognición continua. De este modo, la clase universitaria se convierte en un espacio intensivo de investigación, debate y creación donde se unen el pensamiento convergente de la tecnología y el pensamiento divergente, ético y estético de las artes.',
+    'Asimismo, resaltamos la necesidad de mantener una postura abierta, crítica y deontológica frente a las tecnologías disruptivas y la Inteligencia Artificial aplicada, utilizándolas como herramientas para personalizar la enseñanza y potenciar el análisis causa-raíz sin menoscabar la integridad académica ni la capacidad reflexiva del estudiante. A esto se suma el imperativo ético de transversalizar la sostenibilidad en sus dimensiones ambiental, social, económica y cultural, conectando la formación universitaria con la resolución de problemáticas ecoterritoriales y los marcos normativos vigentes.',
+  ],
+};
+
+export const bibliografia = {
+  id: 'bibliografia',
+  etiqueta: 'Cierre',
+  titulo: 'Bibliografía',
+  referencias: [
+    'Asamblea Legislativa de la República de El Salvador. (2024, 20 de diciembre). <em>Decreto Legislativo N.° 186. Ley Especial de Recolección, Aprovechamiento y Disposición Final de Residuos</em>. Diario Oficial, N.° 244, Tomo 445.',
+    'Ausubel, D. P. (2002). <em>Adquisición y retención del conocimiento: Una perspectiva cognitiva</em>. Paidós.',
+    'Barrows, H. S. (1986). A taxonomy of problem-based learning methods. <em>Medical Education, 20</em>(6), 481–486.',
+    'Biggs, J., & Tang, C. (2011). <em>Enseñar para un aprendizaje de calidad en la universidad: lo que hace el estudiante</em> (4.ª ed.). Society for Research into Higher Education & Open University Press.',
+    'Biggs, J. B., y Tang, C. (2011). <em>Teaching for quality learning at university: What the student does</em> (4.ª ed.). Open University Press.',
+    'Brookhart, S. M. (2013). <em>Cómo crear y utilizar rúbricas para la evaluación formativa y la calificación</em>. ASCD.',
+    'Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura. (2017). <em>Educación para los Objetivos de Desarrollo Sostenible: Objetivos de aprendizaje</em>. UNESCO.',
+    'Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura. (2020). <em>Educación para el desarrollo sostenible: Hoja de ruta</em>. UNESCO.',
+    'Perrenoud, P. (2004). <em>Diez nuevas competencias para enseñar</em>. Graó.',
+    'Piaget, J. (1978). <em>La equilibración de las estructuras cognitivas: Problema central del desarrollo</em>. Siglo XXI Editores.',
+    'Tobón, S. (2006). <em>Aspectos básicos de la formación basada en competencias</em>. Proyecto Mesesup / Universidad de Talca.',
+    'Tobón, S. (2013). <em>Formación integral y competencias: Pensamiento complejo, currículo, didáctica y evaluación</em> (4.ª ed.). Ecoe Ediciones.',
+    'Tobón, S. (2017). <em>Evaluación socioformativa: Estrategias e instrumentos</em>. Kresearch.',
+    'Wassermann, S. (1994). <em>El estudio de casos como método de enseñanza</em>. Amorrortu Editores.',
+    'Wiggins, G. P. (1998). <em>Educative assessment: Designing assessments to inform and improve student performance</em>. Jossey-Bass.',
+  ],
+};
+
+/** Secciones extra para el índice lateral y el menú móvil. */
+export const preliminares: SeccionExtra[] = [introduccion, objetivos];
+export const cierre: SeccionExtra[] = [conclusion, bibliografia];
